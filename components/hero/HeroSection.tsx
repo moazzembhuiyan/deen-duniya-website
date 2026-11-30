@@ -88,7 +88,6 @@ export default function HeroSection() {
             className="animate-float-slow"
           >
             <PhoneFrame>
-              {/* <AppScreenshot variant="home" /> */}
               <Image
                 src="/images/homeScreen.png"
                 alt="Homepage of the app"
@@ -117,7 +116,7 @@ export default function HeroSection() {
               Next Prayer
             </p>
             <p className="mt-1 font-serif text-lg text-espresso">Dhuhr</p>
-            <p className="text-[10px] text-espresso-soft/70">12:18 PM</p>
+            <p className="text-[10px] text-espresso-soft/70">12:42 PM</p>
           </FloatingCard>
 
           <FloatingCard className="-left-4 bottom-24 sm:left-0" delay={0.3} duration={7}>

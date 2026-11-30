@@ -35,17 +35,12 @@ navbar, final CTA), so you only need to update them in one place.
 Also in `lib/constants.ts` — `SUPPORT_EMAIL`.
 
 ### App screenshots
-The site currently uses polished, on-brand **placeholder screens** built
-directly in `components/screenshots/AppScreenshot.tsx` (no image files
-required) so every phone mockup already looks complete.
-
-When real product screenshots are ready:
-1. Add PNGs to `public/screenshots/` — suggested names:
-   `home.png`, `prayer.png`, `planner.png`, `wellness.png`, `learn.png`,
-   `reflect.png`.
-2. In `AppScreenshot.tsx`, swap the relevant placeholder `<Screen />`
-   component for a `next/image` reference to the new PNG inside the same
-   `PhoneFrame` shell used elsewhere on the site.
+Screens live in `public/images/` (`homeScreen.png`, `deenScreen.png`,
+`plannerScreen.png`, `wellnessScreen.png`, `learnScreen.png`,
+`reflectScreen.png`) and are mapped in
+`components/screenshots/AppScreenshot.tsx`. Use portrait images of about
+9:19.5. Everything in `public/` is publicly downloadable, so never add
+screenshots that show real personal data.
 
 ### Waitlist form
 `components/waitlist/WaitlistForm.tsx` posts `{ "email": "..." }` to
@@ -82,7 +77,7 @@ components/
   navbar/              Navbar, mobile menu
   hero/                Hero section, floating cards
   features/            Feature grid + cards
-  screenshots/          AppScreenshot placeholder screens, showcase section
+  screenshots/          App screenshots, showcase section
   lifestyle/           Intro + lifestyle editorial sections
   audience/            "Who it's for" section
   download/            Download buttons, Final CTA

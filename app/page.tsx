@@ -20,7 +20,6 @@ export default function Home() {
         <LifestyleSection />
         <AudienceSection />
         <FinalCTA />
-        {/* Hello, Deen in Dunya! */}
       </main>
       <Footer />
     </>
