@@ -57,7 +57,7 @@ export default function HeroSection() {
             variants={fadeUp}
             className="mt-7 max-w-lg text-balance font-body text-base leading-relaxed text-espresso-soft sm:text-lg"
           >
-            Deen in Dunya is an Islamic lifestyl and wellness app designed to bring faith,
+            Deen in Dunya is an Islamic lifestyle and wellness app designed to bring faith,
             planning, wellbeing and intentional living together — helping you navigate everyday life
             with Allah at the centre.
           </motion.p>
