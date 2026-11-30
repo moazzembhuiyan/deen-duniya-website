@@ -1,109 +1,98 @@
-# Deen in Dunya — Marketing Website
+<div align="center">
 
-A responsive marketing website for **Deen in Dunya**, an Islamic lifestyle and wellness app. It introduces the app, showcases its features and screens, and provides support and legal information.
+<img src=".github/banner.svg" width="100%" alt="Deen in Dunya — Islamic lifestyle & wellness app — website" />
 
-## Features
+<p><b>🌐 Marketing Website</b></p>
 
-- Responsive landing page with app feature and lifestyle sections
-- Animated app screenshot showcase and download calls to action
-- Support page with frequently asked questions
-- Privacy policy, terms, and account deletion pages
-- Waitlist form UI, ready to connect to a signup service
+<p>
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+</p>
 
-## Tech stack
+</div>
 
-- [Next.js](https://nextjs.org/) App Router
-- React and TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide icons
+## 📖 Overview
 
-## Getting started
+A premium, minimal marketing website for **Deen in Dunya**, an Islamic lifestyle and wellness app. Built for speed and SEO with the **Next.js App Router**, smooth **Framer Motion** animations and a fully responsive layout.
 
-### Requirements
+## ✨ Key Features
 
-- Node.js and npm
+- Animated hero, features, lifestyle & audience sections
+- App screenshots showcase & download section (App Store / Play Store)
+- Waitlist sign-up section
+- Support, Privacy Policy, Terms and **Delete Account** pages (store-compliant)
+- SEO ready — sitemap, robots.txt and dynamic Open Graph image
+- Fully responsive, mobile-first design
 
-### Install and run locally
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|---|---|
+| **Framework** | Next.js 16 (App Router) · React 19 |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS |
+| **Animation** | Framer Motion |
+| **Icons** | Lucide React |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### Installation
 
 ```bash
+git clone https://github.com/moazzembhuiyan/deen-duniya-website.git
+cd deen-duniya-website
 npm install
-npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+### Run
 
-### Available scripts
+```bash
+npm run dev
+# open http://localhost:3000
+```
+
+## 📜 Available Scripts
 
 | Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
+|---|---|
+| `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
-| `npm run start` | Run the production server |
-| `npm run lint` | Run the configured lint command |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-> The project uses `next/font/google`; building may require an internet connection to fetch font files.
-
-## Configuration
-
-### App Store and Google Play
-
-Update the store URLs in [`lib/constants.ts`](./lib/constants.ts) when the app is published:
-
-```ts
-export const APP_STORE_URL = "#";
-export const GOOGLE_PLAY_URL = "#";
-```
-
-The download buttons use these shared constants.
-
-### Support contact
-
-Change `SUPPORT_EMAIL` in `lib/constants.ts` to update the support address.
-
-### App screenshots
-
-The screenshot showcase includes designed placeholder screens in [`components/screenshots/AppScreenshot.tsx`](./components/screenshots/AppScreenshot.tsx), as well as images from `public/images/`.
-
-To use production screenshots, add portrait images under `public/screenshots/` and update the corresponding screen components. For the best fit in the phone mockups, use a consistent aspect ratio close to **9:19.5** (for example, **1080 × 2340 px**).
-
-### Waitlist
-
-The waitlist form posts `{ "email": "..." }` to `POST /waitlists` on the API set by `API_BASE_URL` in `lib/constants.ts`. While a store URL is still `#`, its download button opens a "Coming soon" modal with the same form.
-
-## Routes
-
-| Route | Description |
-| --- | --- |
-| `/` | Main marketing website |
-| `/support` | Support information and FAQ |
-| `/privacy-policy` | Privacy policy |
-| `/terms` | Terms and conditions |
-| `/delete-account` | Account and data deletion information |
-
-## Project structure
+## 📁 Project Structure
 
 ```text
-app/                    App routes, layout, and global styles
-components/
-  audience/             Audience section
-  download/             Download buttons and final CTA
-  features/             Feature cards and grid
-  footer/               Site footer
-  hero/                 Landing page hero
-  lifestyle/            Intro and lifestyle sections
-  navbar/               Navigation and mobile menu
-  screenshots/          App screen components and showcase
-  support/              FAQ components
-  ui/                   Shared UI components
-  waitlist/             Waitlist form
-lib/                    Shared constants
-public/                 Logo and image assets
+app/            # Pages, layout, sitemap, robots, OG image
+components/     # hero, features, lifestyle, screenshots, download, waitlist, footer...
+lib/            # Helpers & content
+public/         # Static assets
 ```
 
-## Before launch
+## 📝 More Documentation
 
-- Replace the placeholder App Store and Google Play URLs.
-- Connect the waitlist form to a real signup service.
-- Review the privacy policy and terms with qualified legal counsel, especially any marked placeholders.
-- Verify support and social links.
+Detailed developer notes are available in [`docs/NOTES.md`](docs/NOTES.md).
+
+---
+
+<div align="center">
+
+### 👨‍💻 Developed by [Moazzem Hossen Bhuiyan](https://github.com/moazzembhuiyan)
+
+<sub>Mobile App Developer (React Native) • Web Developer</sub>
+
+<p>
+  <a href="https://github.com/moazzembhuiyan"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/moazzem-hossen-bhuiyan-325432331/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:moazzembhuiyan394@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
+
+<sub>⭐ If you like this project, consider giving it a star!</sub>
+
+</div>
