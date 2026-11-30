@@ -100,10 +100,10 @@ export default function SupportPage() {
         <section className="pb-24 sm:pb-32">
           <Container>
             <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="flex items-start gap-4 rounded-2xl grain-border card-surface p-6 transition-all duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-card"
+                  className="flex items-start gap-3 sm:gap-4 rounded-2xl grain-border card-surface p-5 transition-all duration-300 sm:p-6 ease-premium hover:-translate-y-0.5 hover:shadow-card"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-espresso/[0.06]">
                     <Mail className="h-4 w-4 text-espresso-soft" />
@@ -112,7 +112,7 @@ export default function SupportPage() {
                     <p className="font-sans text-sm font-semibold text-espresso">
                       Contact support
                     </p>
-                    <p className="mt-1 text-sm text-espresso-soft">
+                    <p className="mt-1 break-all text-[13px] text-espresso-soft sm:text-sm">
                       {SUPPORT_EMAIL}
                     </p>
                     <p className="mt-2 text-xs text-espresso-soft/70">
@@ -121,7 +121,7 @@ export default function SupportPage() {
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 rounded-2xl grain-border bg-white/40 p-6">
+                <div className="flex items-start gap-3 sm:gap-4 rounded-2xl grain-border bg-white/40 p-5 sm:p-6">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-espresso/[0.06]">
                     <MessageCircleQuestion className="h-4 w-4 text-espresso-soft" />
                   </span>
