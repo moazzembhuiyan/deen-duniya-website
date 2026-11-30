@@ -19,7 +19,7 @@ export type FeatureCardProps = {
 const spanClasses: Record<NonNullable<FeatureCardProps['span']>, string> = {
   large: 'md:col-span-2',
   medium: 'md:col-span-1',
-  full: 'md:col-span-3',
+  full: 'md:col-span-2 lg:col-span-3',
 };
 
 export default function FeatureCard({
@@ -65,8 +65,8 @@ export default function FeatureCard({
         <div
           className={
             layout === 'side'
-              ? 'shrink-0 origin-bottom scale-[0.62] sm:scale-75'
-              : 'mt-6 flex justify-center origin-top scale-[0.62] sm:scale-[0.68]'
+              ? 'shrink-0 [zoom:0.68] sm:[zoom:0.75]'
+              : 'mt-8 flex justify-center [zoom:0.68]'
           }
         >
           <PhoneFrame size="small">

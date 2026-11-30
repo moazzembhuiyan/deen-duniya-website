@@ -1,4 +1,8 @@
+"use client";
+
+import { useState, MouseEvent } from "react";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants";
+import ComingSoonModal from "@/components/waitlist/ComingSoonModal";
 
 function AppleMark() {
   return (
@@ -21,15 +25,25 @@ export default function DownloadButtons({
 }: {
   className?: string;
 }) {
+  const [comingSoon, setComingSoon] = useState(false);
+
+  // Until a real store link is set in lib/constants, show the waitlist instead.
+  function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.currentTarget.getAttribute("href") !== "#") return;
+    e.preventDefault();
+    setComingSoon(true);
+  }
+
   return (
     <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
       <a
         href={APP_STORE_URL}
+        onClick={handleClick}
         className="inline-flex items-center justify-center gap-2.5 rounded-full bg-espresso px-6 py-3.5 text-ivory shadow-soft transition-all duration-300 ease-premium hover:scale-[1.015] hover:bg-espresso-soft hover:shadow-lift active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso"
       >
         <AppleMark />
         <span className="text-left leading-none">
-          <span className="block text-[10px] text-ivory/60">
+          <span className="block text-[10px] opacity-70">
             Download on the
           </span>
           <span className="block text-sm font-sans font-semibold tracking-wide2">
@@ -39,11 +53,12 @@ export default function DownloadButtons({
       </a>
       <a
         href={GOOGLE_PLAY_URL}
+        onClick={handleClick}
         className="inline-flex items-center justify-center gap-2.5 rounded-full border border-espresso/20 bg-transparent px-6 py-3.5 text-espresso transition-all duration-300 ease-premium hover:scale-[1.015] hover:border-espresso/50 hover:bg-espresso/[0.03] active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso"
       >
         <PlayMark />
         <span className="text-left leading-none">
-          <span className="block text-[10px] text-espresso-soft/70">
+          <span className="block text-[10px] opacity-70">
             Get it on
           </span>
           <span className="block text-sm font-sans font-semibold tracking-wide2">
@@ -51,6 +66,7 @@ export default function DownloadButtons({
           </span>
         </span>
       </a>
+      {comingSoon && <ComingSoonModal onClose={() => setComingSoon(false)} />}
     </div>
   );
 }

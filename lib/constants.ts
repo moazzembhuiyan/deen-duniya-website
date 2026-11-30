@@ -2,6 +2,8 @@
 export const APP_STORE_URL = "#";
 export const GOOGLE_PLAY_URL = "#";
 
+export const API_BASE_URL = "https://api.deenindunya.com/api/v1";
+
 export const SUPPORT_EMAIL = "support@deenindunya.com";
 
 export const NAV_LINKS = [
@@ -12,8 +14,8 @@ export const NAV_LINKS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://instagram.com/deenindunya" },
-  { label: "TikTok", href: "https://tiktok.com/@deenindunya" },
+  { label: "Instagram", href: "https://www.instagram.com/deenindunya.app" },
+  { label: "TikTok", href: "https://www.tiktok.com/@deenindunya.app" },
 ];
 
 export const FOOTER_LINKS = [

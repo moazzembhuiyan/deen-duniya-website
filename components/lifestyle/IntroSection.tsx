@@ -6,7 +6,7 @@ import { DotGrid } from "@/components/ui/Ornament";
 
 export default function IntroSection() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="relative py-16 sm:py-32">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
           <motion.div

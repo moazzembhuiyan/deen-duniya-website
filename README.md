@@ -1,95 +1,109 @@
 # Deen in Dunya — Marketing Website
 
-A premium, minimal marketing site for **Deen in Dunya**, an Islamic lifestyle
-and wellness app. Built with Next.js 15 (App Router), TypeScript, Tailwind
-CSS and Framer Motion.
+A responsive marketing website for **Deen in Dunya**, an Islamic lifestyle and wellness app. It introduces the app, showcases its features and screens, and provides support and legal information.
+
+## Features
+
+- Responsive landing page with app feature and lifestyle sections
+- Animated app screenshot showcase and download calls to action
+- Support page with frequently asked questions
+- Privacy policy, terms, and account deletion pages
+- Waitlist form UI, ready to connect to a signup service
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) App Router
+- React and TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide icons
 
 ## Getting started
+
+### Requirements
+
+- Node.js and npm
+
+### Install and run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-> **Note:** `next/font/google` fetches font files from Google Fonts at build
-> time, so `npm run build` requires an internet connection. This is normal —
-> it will build cleanly on your machine or in CI as long as
-> `fonts.googleapis.com` is reachable.
+### Available scripts
 
-## Where to update things
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run the configured lint command |
 
-### App Store / Google Play links
-Edit `lib/constants.ts`:
+> The project uses `next/font/google`; building may require an internet connection to fetch font files.
+
+## Configuration
+
+### App Store and Google Play
+
+Update the store URLs in [`lib/constants.ts`](./lib/constants.ts) when the app is published:
 
 ```ts
-export const APP_STORE_URL = "#";   // replace with your App Store URL
-export const GOOGLE_PLAY_URL = "#"; // replace with your Google Play URL
+export const APP_STORE_URL = "#";
+export const GOOGLE_PLAY_URL = "#";
 ```
 
-These constants are used everywhere the download buttons appear (hero,
-navbar, final CTA), so you only need to update them in one place.
+The download buttons use these shared constants.
 
-### Support email
-Also in `lib/constants.ts` — `SUPPORT_EMAIL`.
+### Support contact
+
+Change `SUPPORT_EMAIL` in `lib/constants.ts` to update the support address.
 
 ### App screenshots
-The site currently uses polished, on-brand **placeholder screens** built
-directly in `components/screenshots/AppScreenshot.tsx` (no image files
-required) so every phone mockup already looks complete.
 
-When real product screenshots are ready:
-1. Add PNGs to `public/screenshots/` — suggested names:
-   `home.png`, `prayer.png`, `planner.png`, `wellness.png`, `learn.png`,
-   `reflect.png`.
-2. In `AppScreenshot.tsx`, swap the relevant placeholder `<Screen />`
-   component for a `next/image` reference to the new PNG inside the same
-   `PhoneFrame` shell used elsewhere on the site.
+The screenshot showcase includes designed placeholder screens in [`components/screenshots/AppScreenshot.tsx`](./components/screenshots/AppScreenshot.tsx), as well as images from `public/images/`.
 
-### Waitlist form
-`components/waitlist/WaitlistForm.tsx` currently simulates a network
-request and shows a success state. To connect it to a real provider
-(Supabase, Firebase, Resend, Mailchimp, ConvertKit, etc.), replace the
-`await new Promise(...)` line inside `handleSubmit` with your real API call.
+To use production screenshots, add portrait images under `public/screenshots/` and update the corresponding screen components. For the best fit in the phone mockups, use a consistent aspect ratio close to **9:19.5** (for example, **1080 × 2340 px**).
 
-### Legal content
-`app/privacy-policy/page.tsx` and `app/terms/page.tsx` contain
-professional starting drafts. Sections with company-specific or
-jurisdiction-specific requirements are marked with:
+### Waitlist
 
-```
-[Placeholder — to be reviewed and finalised by our legal team]
-```
-
-Please have these reviewed by a lawyer before launch.
+The waitlist form posts `{ "email": "..." }` to `POST /waitlists` on the API set by `API_BASE_URL` in `lib/constants.ts`. While a store URL is still `#`, its download button opens a "Coming soon" modal with the same form.
 
 ## Routes
 
-| Route              | Purpose                          |
-| ------------------- | --------------------------------- |
-| `/`                 | Main marketing site               |
-| `/support`          | Support + FAQ                     |
-| `/privacy-policy`   | Privacy Policy                    |
-| `/terms`            | Terms & Conditions                |
-| `/delete-account`   | Account / data deletion request   |
+| Route | Description |
+| --- | --- |
+| `/` | Main marketing website |
+| `/support` | Support information and FAQ |
+| `/privacy-policy` | Privacy policy |
+| `/terms` | Terms and conditions |
+| `/delete-account` | Account and data deletion information |
 
 ## Project structure
 
-```
-app/                  Routes (page.tsx per route)
+```text
+app/                    App routes, layout, and global styles
 components/
-  navbar/              Navbar, mobile menu
-  hero/                Hero section, floating cards
-  features/            Feature grid + cards
-  screenshots/          AppScreenshot placeholder screens, showcase section
-  lifestyle/           Intro + lifestyle editorial sections
-  audience/            "Who it's for" section
-  download/            Download buttons, Final CTA
-  waitlist/            Waitlist form
-  footer/              Footer
-  support/             FAQ accordion
-  ui/                  Shared primitives (Button, Container, Logo, PhoneFrame, ornaments, legal layout)
-lib/                  Shared constants
-public/               Static assets (logo, screenshots, images)
+  audience/             Audience section
+  download/             Download buttons and final CTA
+  features/             Feature cards and grid
+  footer/               Site footer
+  hero/                 Landing page hero
+  lifestyle/            Intro and lifestyle sections
+  navbar/               Navigation and mobile menu
+  screenshots/          App screen components and showcase
+  support/              FAQ components
+  ui/                   Shared UI components
+  waitlist/             Waitlist form
+lib/                    Shared constants
+public/                 Logo and image assets
 ```
+
+## Before launch
+
+- Replace the placeholder App Store and Google Play URLs.
+- Connect the waitlist form to a real signup service.
+- Review the privacy policy and terms with qualified legal counsel, especially any marked placeholders.
+- Verify support and social links.

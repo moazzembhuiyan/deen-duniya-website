@@ -14,7 +14,7 @@ const PILLARS = [
 
 export default function LifestyleSection() {
   return (
-    <section id="lifestyle" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="lifestyle" className="relative overflow-hidden py-16 sm:py-32">
       <ArcMark className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 text-sage/10" />
 
       <Container>

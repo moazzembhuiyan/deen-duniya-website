@@ -43,120 +43,40 @@ function ScreenShell({ children }: { children: React.ReactNode }) {
 
 function HomeScreen() {
   return (
-    <ScreenShell>
-      <p className="font-body text-[11px] text-espresso-soft/70">Assalamu Alaikum</p>
-      <h3 className="mt-0.5 font-serif text-2xl text-espresso">Yusuf</h3>
-
-      <div className="mt-4 rounded-2xl bg-espresso p-4 text-ivory shadow-card">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] uppercase tracking-wide3 text-ivory/60">Next Prayer</span>
-          <Sun className="h-3.5 w-3.5 text-ivory/60" />
-        </div>
-        <div className="mt-1.5 flex items-baseline justify-between">
-          <span className="font-serif text-3xl">Dhuhr</span>
-          <span className="font-sans text-sm text-ivory/70">12:18 PM</span>
-        </div>
-        <div className="mt-3">
-          <RhythmRail />
-        </div>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl card-surface grain-border p-3">
-          <p className="text-[10px] font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
-            Today
-          </p>
-          <p className="mt-1 font-serif text-xl text-espresso">4 / 5</p>
-          <p className="text-[10px] text-espresso-soft/70">prayers</p>
-        </div>
-        <div className="rounded-xl card-surface grain-border p-3">
-          <p className="text-[10px] font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
-            Intention
-          </p>
-          <p className="mt-1 font-serif text-sm leading-snug text-espresso">
-            Be present.
-            <br />
-            Be grateful.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 space-y-2">
-        <p className="text-[10px] font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
-          Today&apos;s habits
-        </p>
-        {[
-          { label: 'Fajr Sunnah', done: true },
-          { label: 'Morning Adhkar', done: true },
-          { label: 'Drink 2L water', done: false },
-        ].map((h) => (
-          <div key={h.label} className="flex items-center gap-2 rounded-lg bg-white/60 px-3 py-2">
-            {h.done ? (
-              <CheckCircle2 className="h-4 w-4 text-sage" />
-            ) : (
-              <Circle className="h-4 w-4 text-taupe/50" />
-            )}
-            <span className="text-xs font-body text-espresso-soft">{h.label}</span>
-          </div>
-        ))}
-      </div>
-    </ScreenShell>
+    <Image
+      src="/images/homeScreen.png"
+      alt="Home screen with prayer times and reminders"
+      width={852}
+      height={1846}
+      sizes="320px"
+      className="h-full w-full object-cover object-top"
+    />
   );
 }
 
 function PrayerScreen() {
   return (
     <Image
-      src="/images/prayerTracker.png"
-      alt="Prayer tracker"
-      width={1320}
-      height={1921}
+      src="/images/deenScreen.png"
+      alt="Deen screen with prayer tracker"
+      width={851}
+      height={1849}
+      sizes="320px"
       className="h-full w-full object-cover object-top"
     />
   );
 }
 
 function PlannerScreen() {
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   return (
-    <ScreenShell>
-      <p className="eyebrow">Plan</p>
-      <h3 className="mt-1 font-serif text-2xl text-espresso">This Week</h3>
-      <div className="mt-4 flex justify-between">
-        {days.map((d, i) => (
-          <div
-            key={i}
-            className={`flex h-9 w-9 flex-col items-center justify-center rounded-full text-[11px] font-sans ${
-              i === 2 ? 'bg-espresso text-ivory' : 'bg-white/60 text-espresso-soft'
-            }`}
-          >
-            {d}
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 space-y-2">
-        {[
-          { t: '7:00', label: 'Quran — Juz 5', tag: 'Deen' },
-          { t: '9:30', label: 'Deep work block', tag: 'Focus' },
-          { t: '1:00', label: 'Walk + Dhuhr', tag: 'Wellness' },
-          { t: '8:00', label: 'Family dinner', tag: 'Life' },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className="flex items-center gap-3 rounded-xl card-surface grain-border px-3.5 py-2.5"
-          >
-            <span className="w-10 shrink-0 font-sans text-[10px] text-espresso-soft/60">
-              {item.t}
-            </span>
-            <div className="h-6 w-px bg-line" />
-            <div className="flex-1">
-              <p className="text-xs font-body text-espresso">{item.label}</p>
-              <p className="text-[9px] uppercase tracking-wide2 text-taupe-dark">{item.tag}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </ScreenShell>
+    <Image
+      src="/images/plannerScreen.png"
+      alt="Planner screen with weekly to-do list"
+      width={943}
+      height={2048}
+      sizes="320px"
+      className="h-full w-full object-cover object-top"
+    />
   );
 }
 
@@ -213,11 +133,12 @@ function WellnessScreen() {
       </div> */}
 
       <Image
-        src="/images/wellness.png"
-        alt="Wellness"
-        width={1000}
-        height={1030}
-        className="w-full object-contain"
+        src="/images/wellnessScreen.png"
+        alt="Wellness screen with gratitude log"
+        width={943}
+        height={2048}
+        sizes="320px"
+        className="h-full w-full object-cover object-top"
       />
     </>
   );
@@ -254,11 +175,12 @@ function LearnScreen() {
         ))}
       </div> */}
       <Image
-        src="/images/educationHub.png"
-        alt="Learn"
-        width={1000}
-        height={1000}
-        className="w-full !object-cover"
+        src="/images/learnScreen.png"
+        alt="Education Hub"
+        width={900}
+        height={1950}
+        sizes="320px"
+        className="h-full w-full object-cover object-top"
       />
     </>
   );
@@ -266,27 +188,14 @@ function LearnScreen() {
 
 function ReflectScreen() {
   return (
-    <ScreenShell>
-      <p className="eyebrow">Reflect</p>
-      <h3 className="mt-1 font-serif text-2xl text-espresso">Evening Dhikr</h3>
-      <div className="mt-4 rounded-2xl bg-espresso p-5 text-center text-ivory shadow-card">
-        <Sparkles className="mx-auto h-4 w-4 text-ivory/60" />
-        <p className="mt-3 font-serif text-lg italic leading-relaxed">
-          &ldquo;And it is He who created the night and the day.&rdquo;
-        </p>
-        <p className="mt-3 font-sans text-[10px] uppercase tracking-wide3 text-ivory/50">33 / 99</p>
-      </div>
-      <div className="mt-4 space-y-2">
-        <p className="text-[10px] font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
-          Today&apos;s affirmation
-        </p>
-        <div className="rounded-xl card-surface grain-border p-3.5">
-          <p className="text-xs italic text-espresso-soft">
-            I am grateful for this day and the chance to grow closer to Allah.
-          </p>
-        </div>
-      </div>
-    </ScreenShell>
+    <Image
+      src="/images/reflectScreen.png"
+      alt="Wellness screen with today's affirmation"
+      width={851}
+      height={1848}
+      sizes="320px"
+      className="h-full w-full object-cover object-top"
+    />
   );
 }
 

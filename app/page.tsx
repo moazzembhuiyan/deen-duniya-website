@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <div className="flex flex-col items-center justify-center min-h-screen py-2 border">
+      <main>
         <HeroSection />
         <IntroSection />
         <FeatureGrid />
@@ -21,7 +21,7 @@ export default function Home() {
         <AudienceSection />
         <FinalCTA />
         {/* Hello, Deen in Dunya! */}
-      </div>
+      </main>
       <Footer />
     </>
   );

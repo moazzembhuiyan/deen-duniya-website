@@ -1,15 +1,13 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useId, FormEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { API_BASE_URL } from "@/lib/constants";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// This form is intentionally decoupled from any provider so it can be wired
-// up to Supabase, Firebase, Resend, Mailchimp, or ConvertKit later — just
-// replace the body of handleSubmit's simulated request with a real call.
 export default function WaitlistForm({
   className = "",
   align = "left",
@@ -20,6 +18,9 @@ export default function WaitlistForm({
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  // The form appears more than once per page, so ids must be unique.
+  const inputId = useId();
+  const errorId = useId();
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -39,10 +40,29 @@ export default function WaitlistForm({
     setStatus("loading");
     setError("");
 
-    // Simulated request — swap for a real API/provider call when available.
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    try {
+      const response = await fetch(`${API_BASE_URL}/waitlists`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
 
-    setStatus("success");
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        setError(
+          typeof data?.message === "string"
+            ? data.message
+            : "Something went wrong. Please try again.",
+        );
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+    } catch {
+      setError("Couldn't connect. Check your internet and try again.");
+      setStatus("error");
+    }
   }
 
   if (status === "success") {
@@ -70,11 +90,11 @@ export default function WaitlistForm({
     >
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <div className="flex-1">
-          <label htmlFor="waitlist-email" className="sr-only">
+          <label htmlFor={inputId} className="sr-only">
             Email address
           </label>
           <input
-            id="waitlist-email"
+            id={inputId}
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -85,8 +105,8 @@ export default function WaitlistForm({
               if (status === "error") setStatus("idle");
             }}
             aria-invalid={status === "error"}
-            aria-describedby={status === "error" ? "waitlist-error" : undefined}
-            className="w-full rounded-full border border-espresso/15 bg-white/70 px-5 py-3.5 text-sm font-body text-espresso placeholder:text-espresso-soft/50 outline-none transition-colors focus:border-espresso/50 focus:bg-white"
+            aria-describedby={status === "error" ? errorId : undefined}
+            className="w-full rounded-full border border-espresso/15 bg-white/70 px-5 py-3.5 text-base font-body text-espresso sm:text-sm placeholder:text-espresso-soft/50 outline-none transition-colors focus:border-espresso/50 focus:bg-white"
           />
         </div>
         <button
@@ -100,7 +120,7 @@ export default function WaitlistForm({
       </div>
       {status === "error" && (
         <p
-          id="waitlist-error"
+          id={errorId}
           role="alert"
           className="mt-2 text-xs font-body text-[#9C4A3A]"
         >

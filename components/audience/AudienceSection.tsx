@@ -42,7 +42,7 @@ const AUDIENCES = [
 
 export default function AudienceSection() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="relative py-16 sm:py-32">
       <Container>
         <div className="max-w-2xl">
           <motion.p

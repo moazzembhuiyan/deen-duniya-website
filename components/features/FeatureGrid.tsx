@@ -59,7 +59,7 @@ const FEATURES = [
 
 export default function FeatureGrid() {
   return (
-    <section id="features" className="relative py-24 sm:py-32">
+    <section id="features" className="relative py-16 sm:py-32">
       <Container>
         <div className="max-w-2xl">
           <motion.p
@@ -82,7 +82,7 @@ export default function FeatureGrid() {
           </motion.h2>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature, i) => (
             <FeatureCard key={feature.title} index={i} {...feature} />
           ))}

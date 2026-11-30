@@ -15,7 +15,7 @@ const SCREENS: { variant: ScreenshotVariant; label: string; rotate: string }[] =
 
 export default function ScreenshotShowcase() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
+    <section className="relative overflow-hidden py-16 sm:py-32">
       <Container>
         <div className="!max-w-xl ">
           <motion.p
@@ -39,20 +39,20 @@ export default function ScreenshotShowcase() {
         </div>
       </Container>
 
-      <div className="mt-16 overflow-x-auto pb-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-10 snap-x snap-mandatory overflow-x-auto pb-8 sm:mt-16 sm:snap-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex w-max mx-auto gap-8 px-6 sm:justify-center sm:px-8 lg:px-12">
           {SCREENS.map((screen, i) => (
             <motion.div
               key={screen.variant}
               initial={{ opacity: 0, y: 40, scale: 0.94 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '-100px' }}
+              viewport={{ once: true, margin: '-100px 0px' }}
               transition={{
                 duration: 0.7,
                 delay: i * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`shrink-0 ${screen.rotate} transition-transform duration-500 ease-premium hover:!rotate-0 hover:!translate-y-0`}
+              className={`shrink-0 snap-center ${screen.rotate} transition-transform duration-500 ease-premium hover:!rotate-0 hover:!translate-y-0`}
             >
               <PhoneFrame size="small" className="sm:!w-[240px] sm:!h-[494px]">
                 <AppScreenshot variant={screen.variant} />

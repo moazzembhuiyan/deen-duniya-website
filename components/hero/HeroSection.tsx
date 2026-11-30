@@ -6,8 +6,6 @@ import Container from '@/components/ui/Container';
 import DownloadButtons from '@/components/download/DownloadButtons';
 import WaitlistForm from '@/components/waitlist/WaitlistForm';
 import PhoneFrame from '@/components/ui/PhoneFrame';
-// import AppScreenshot from "@/components/screenshots/AppScreenshot";
-import HomePagessOfApp from '/public/images/homepageOfApp.jpg';
 import FloatingCard from '@/components/hero/FloatingCard';
 import { RhythmRail, ArcMark } from '@/components/ui/Ornament';
 import Image from 'next/image';
@@ -23,7 +21,7 @@ const fadeUp = {
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden pb-20 pt-36 sm:pt-44 lg:pb-28 lg:pt-52">
+    <section id="home" className="relative overflow-hidden pb-12 pt-28 sm:pb-20 sm:pt-44 lg:pb-28 lg:pt-52">
       <ArcMark className="pointer-events-none absolute -right-16 top-10 h-72 w-72 text-taupe/10 sm:h-96 sm:w-96" />
 
       <Container className="relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
@@ -82,7 +80,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        <div className="relative mx-auto flex h-[560px] w-full max-w-sm items-center justify-center sm:h-[680px]">
+        <div className="relative mx-auto flex h-[650px] w-full max-w-sm items-center justify-center sm:h-[700px]">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,18 +90,14 @@ export default function HeroSection() {
             <PhoneFrame>
               {/* <AppScreenshot variant="home" /> */}
               <Image
-                src="/images/homepageOfApp.jpg"
+                src="/images/homeScreen.png"
                 alt="Homepage of the app"
                 quality={100}
-                className="object-contain "
-                width={1000}
-                height={1000}
+                width={852}
+                height={1846}
                 priority
-                sizes="100vw"
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                }}
+                sizes="320px"
+                className="h-full w-full object-cover object-top"
               />
             </PhoneFrame>
           </motion.div>

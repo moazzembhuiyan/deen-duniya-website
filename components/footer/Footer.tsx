@@ -17,7 +17,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="mt-5 inline-flex items-center gap-2 text-sm text-espresso-soft transition-colors hover:text-espresso"
+              className="mt-5 inline-flex items-center gap-2 inline-block py-1.5 text-sm text-espresso-soft transition-colors hover:text-espresso"
             >
               <Mail className="h-3.5 w-3.5" />
               {SUPPORT_EMAIL}
@@ -29,12 +29,12 @@ export default function Footer() {
               <p className="text-xs font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
                 Navigate
               </p>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-1">
                 {FOOTER_LINKS.slice(0, 3).map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-espresso-soft transition-colors hover:text-espresso"
+                      className="inline-block py-1.5 text-sm text-espresso-soft transition-colors hover:text-espresso"
                     >
                       {link.label}
                     </Link>
@@ -47,12 +47,12 @@ export default function Footer() {
               <p className="text-xs font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
                 Legal
               </p>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-1">
                 {FOOTER_LINKS.slice(3).map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-espresso-soft transition-colors hover:text-espresso"
+                      className="inline-block py-1.5 text-sm text-espresso-soft transition-colors hover:text-espresso"
                     >
                       {link.label}
                     </Link>
@@ -65,14 +65,14 @@ export default function Footer() {
               <p className="text-xs font-sans font-semibold uppercase tracking-wide2 text-taupe-dark">
                 Follow
               </p>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-1">
                 {SOCIAL_LINKS.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-espresso-soft transition-colors hover:text-espresso"
+                      className="inline-block py-1.5 text-sm text-espresso-soft transition-colors hover:text-espresso"
                     >
                       {link.label}
                     </a>
